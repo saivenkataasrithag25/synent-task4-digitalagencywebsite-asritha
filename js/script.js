@@ -8,7 +8,6 @@ const navLinks = document.getElementById("navLinks");
 
 if (menuToggle && navLinks) {
 
-    // Open and close navigation menu
     menuToggle.addEventListener("click", function () {
 
         const isMenuOpen = navLinks.classList.toggle("show");
@@ -28,7 +27,8 @@ if (menuToggle && navLinks) {
         }
     });
 
-    // Close menu after clicking a navigation link
+
+    // Close menu after clicking a link
     const navigationLinks = navLinks.querySelectorAll("a");
 
     navigationLinks.forEach(link => {
@@ -37,6 +37,7 @@ if (menuToggle && navLinks) {
         });
     });
 
+
     // Close menu using Escape key
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
@@ -44,17 +45,21 @@ if (menuToggle && navLinks) {
         }
     });
 
-    // Close menu when switching to desktop screen size
+
+    // Close menu when switching to desktop
     window.addEventListener("resize", function () {
         if (window.innerWidth > 800) {
             closeNavigationMenu();
         }
     });
 
+
     function closeNavigationMenu() {
+
         navLinks.classList.remove("show");
 
         menuToggle.setAttribute("aria-expanded", "false");
+
         menuToggle.setAttribute(
             "aria-label",
             "Open navigation menu"
@@ -69,8 +74,9 @@ if (menuToggle && navLinks) {
     }
 }
 
+
 // ==========================================
-// Automatically Update Footer Year
+// Footer Year
 // ==========================================
 
 const yearElement = document.getElementById("year");
@@ -78,6 +84,7 @@ const yearElement = document.getElementById("year");
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
+
 
 // ==========================================
 // Contact Form Validation
@@ -87,25 +94,208 @@ const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
 
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const subjectInput = document.getElementById("subject");
+    const messageInput = document.getElementById("message");
+
+    const formMessage = document.getElementById("formMessage");
+
+
+    // Display field error
+    function showFieldError(input, errorId, errorText) {
+
+        const errorElement = document.getElementById(errorId);
+
+        input.classList.add("input-error");
+        input.setAttribute("aria-invalid", "true");
+
+        errorElement.textContent = errorText;
+    }
+
+
+    // Clear field error
+    function clearFieldError(input, errorId) {
+
+        const errorElement = document.getElementById(errorId);
+
+        input.classList.remove("input-error");
+        input.removeAttribute("aria-invalid");
+
+        errorElement.textContent = "";
+    }
+
+
+    // Validate name
+    function validateName() {
+
+        const name = nameInput.value.trim();
+
+        if (name.length < 2) {
+            showFieldError(
+                nameInput,
+                "nameError",
+                "Please enter at least 2 characters."
+            );
+
+            return false;
+        }
+
+        if (!/^[\p{L}\p{M} .'-]+$/u.test(name)) {
+            showFieldError(
+                nameInput,
+                "nameError",
+                "Please enter a valid name."
+            );
+
+            return false;
+        }
+
+        clearFieldError(nameInput, "nameError");
+
+        return true;
+    }
+
+
+    // Validate email
+    function validateEmail() {
+
+        const email = emailInput.value.trim();
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+            showFieldError(
+                emailInput,
+                "emailError",
+                "Please enter a valid email address."
+            );
+
+            return false;
+        }
+
+        clearFieldError(emailInput, "emailError");
+
+        return true;
+    }
+
+
+    // Validate subject
+    function validateSubject() {
+
+        const subject = subjectInput.value.trim();
+
+        if (subject.length < 3) {
+
+            showFieldError(
+                subjectInput,
+                "subjectError",
+                "Subject must contain at least 3 characters."
+            );
+
+            return false;
+        }
+
+        clearFieldError(subjectInput, "subjectError");
+
+        return true;
+    }
+
+
+    // Validate message
+    function validateMessage() {
+
+        const message = messageInput.value.trim();
+
+        if (message.length < 10) {
+
+            showFieldError(
+                messageInput,
+                "messageError",
+                "Message must contain at least 10 characters."
+            );
+
+            return false;
+        }
+
+        clearFieldError(messageInput, "messageError");
+
+        return true;
+    }
+
+
+    // Clear errors while typing
+    nameInput.addEventListener("input", function () {
+        if (nameInput.value.trim().length >= 2) {
+            clearFieldError(nameInput, "nameError");
+        }
+    });
+
+    emailInput.addEventListener("input", function () {
+        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+            clearFieldError(emailInput, "emailError");
+        }
+    });
+
+    subjectInput.addEventListener("input", function () {
+        if (subjectInput.value.trim().length >= 3) {
+            clearFieldError(subjectInput, "subjectError");
+        }
+    });
+
+    messageInput.addEventListener("input", function () {
+        if (messageInput.value.trim().length >= 10) {
+            clearFieldError(messageInput, "messageError");
+        }
+    });
+
+
+    // Submit form
     contactForm.addEventListener("submit", function (event) {
 
         event.preventDefault();
 
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const subject = document.getElementById("subject").value.trim();
-        const message = document.getElementById("message").value.trim();
+        formMessage.textContent = "";
+        formMessage.className = "form-message";
 
-        const formMessage = document.getElementById("formMessage");
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isSubjectValid = validateSubject();
+        const isMessageValid = validateMessage();
 
-        if (!name || !email || !subject || !message) {
-            formMessage.textContent = "Please fill in all fields.";
+        if (
+            !isNameValid ||
+            !isEmailValid ||
+            !isSubjectValid ||
+            !isMessageValid
+        ) {
+
+            formMessage.textContent =
+                "Please correct the highlighted fields.";
+
+            formMessage.classList.add("error-message");
+
+            const firstInvalidField = contactForm.querySelector(
+                ".input-error"
+            );
+
+            if (firstInvalidField) {
+                firstInvalidField.focus();
+            }
+
             return;
         }
 
+
+        // Frontend validation success
         formMessage.textContent =
-            "Your form has been validated successfully. Connect a backend to send your message.";
+            "Your details have been validated successfully! A backend is required to send your message.";
+
+        formMessage.classList.add("success-message");
 
         contactForm.reset();
+
     });
+
 }

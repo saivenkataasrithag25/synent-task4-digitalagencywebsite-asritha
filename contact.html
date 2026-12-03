@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nova Agency | Contact</title>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -13,6 +13,7 @@
 <header>
     <nav class="navbar">
         <a href="index.html" class="logo">NOVA<span>.</span></a>
+
         <button
             class="menu-toggle"
             id="menuToggle"
@@ -22,6 +23,7 @@
         >
             <i class="fas fa-bars"></i>
         </button>
+
         <ul class="nav-links" id="navLinks">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
@@ -33,6 +35,7 @@
 </header>
 
 <main>
+
     <section class="page-hero">
         <p class="eyebrow">GET IN TOUCH</p>
         <h1>Let's Start a <span>Conversation</span></h1>
@@ -40,37 +43,129 @@
     </section>
 
     <section class="section contact-section">
-        <div class="contact-info">
-            <h2>Let's work together.</h2>
-            <p>Send us a message using the form. We'll be happy to hear from you.</p>
 
-            <p><i class="fas fa-envelope"></i> hello@novaagency.example</p>
-            <p><i class="fas fa-map-marker-alt"></i> Hyderabad, India</p>
+        <div class="contact-info">
+            <p class="eyebrow">CONTACT NOVA</p>
+
+            <h2>Let's work together.</h2>
+
+            <p>
+                Have an idea or need help with a project?
+                Send us a message using the form.
+            </p>
+
+            <div class="contact-detail">
+                <i class="fas fa-envelope"></i>
+                <span>saivenkataasritha.g25@gmail.com</span>
+            </div>
+
+            <div class="contact-detail">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Hyderabad, India</span>
+            </div>
+
+            <div class="contact-detail">
+                <i class="fas fa-clock"></i>
+                <span>Monday - Friday</span>
+            </div>
         </div>
 
-        <form class="contact-form" id="contactForm">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="Enter your name" required>
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" placeholder="Enter your email" required>
+        <!-- Contact Form -->
+        <form class="contact-form" id="contactForm" novalidate>
 
-            <label for="subject">Subject</label>
-            <input type="text" id="subject" placeholder="Enter subject" required>
+            <div class="form-group">
+                <label for="name">Your Name</label>
 
-            <label for="message">Message</label>
-            <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    maxlength="60"
+                    autocomplete="name"
+                    required
+                >
 
-            <button type="submit" class="btn primary-btn">Send Message</button>
-            <p id="formMessage" class="form-message" role="status"></p>
+                <small class="field-error" id="nameError"></small>
+            </div>
+
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    maxlength="100"
+                    autocomplete="email"
+                    required
+                >
+
+                <small class="field-error" id="emailError"></small>
+            </div>
+
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter your subject"
+                    maxlength="100"
+                    required
+                >
+
+                <small class="field-error" id="subjectError"></small>
+            </div>
+
+
+            <div class="form-group">
+                <label for="message">Your Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
+                    placeholder="Tell us about your project..."
+                    maxlength="1000"
+                    required
+                ></textarea>
+
+                <small class="field-error" id="messageError"></small>
+            </div>
+
+
+            <button type="submit" class="btn primary-btn" id="submitBtn">
+                <i class="fas fa-paper-plane"></i>
+                Send Message
+            </button>
+
+            <p
+                id="formMessage"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
         </form>
+
     </section>
+
 </main>
 
 <footer>
-    <p>© <span id="year"></span> Nova Digital Agency. All rights reserved.</p>
+    <p>
+        © <span id="year"></span>
+        Nova Digital Agency. All rights reserved.
+    </p>
 </footer>
 
 <script src="js/script.js"></script>
+
 </body>
 </html>

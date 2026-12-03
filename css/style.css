@@ -1005,3 +1005,178 @@ footer {
         padding: 25px;
     }
 }
+
+
+/* ==========================================
+   CONTACT PAGE - IMPROVED LAYOUT
+========================================== */
+
+.contact-info {
+    padding: 20px 10px;
+}
+
+.contact-info h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: var(--text);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 22px 0;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.contact-detail i {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #f0edff;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   CONTACT FORM
+========================================== */
+
+.contact-form {
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(42, 31, 95, 0.05);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(114, 87, 232, 0.1);
+    outline: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #9999a8;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+
+/* ==========================================
+   VALIDATION ERRORS
+========================================== */
+
+.contact-form .input-error {
+    border-color: #e34b5b;
+}
+
+.contact-form .input-error:focus {
+    border-color: #e34b5b;
+    box-shadow: 0 0 0 3px rgba(227, 75, 91, 0.1);
+}
+
+.field-error {
+    color: #e34b5b;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+.form-message {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.error-message {
+    color: #e34b5b;
+}
+
+.success-message {
+    color: #159b68;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   CONTACT BUTTON
+========================================== */
+
+.contact-form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   RESPONSIVE CONTACT FORM
+========================================== */
+
+@media (max-width: 800px) {
+
+    .contact-section {
+        gap: 35px;
+    }
+
+    .contact-form {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .contact-info {
+        padding: 0;
+    }
+
+    .contact-info h2 {
+        font-size: 27px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+}
