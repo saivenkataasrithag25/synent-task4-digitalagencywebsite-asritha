@@ -747,3 +747,261 @@ footer {
         padding: 28px 24px;
     }
 }
+
+
+/* ==========================================
+   ABOUT PAGE - CORE VALUES
+========================================== */
+
+.values-section {
+    padding-top: 80px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.value-card {
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--white);
+    transition: 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 30px rgba(42, 31, 95, 0.08);
+}
+
+.value-card i {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.value-card h3 {
+    margin-bottom: 10px;
+}
+
+.value-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   ABOUT PAGE - TEAM
+========================================== */
+
+.team-section {
+    background: var(--light);
+    padding: 80px 25px;
+}
+
+.team-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.team-card {
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(42, 31, 95, 0.08);
+}
+
+.team-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f0edff;
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.team-card h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.team-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   SERVICES PAGE - DETAILS
+========================================== */
+
+.service-details-grid .service-card {
+    padding: 30px;
+}
+
+.service-card ul {
+    list-style: none;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid var(--border);
+}
+
+.service-card ul li {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.service-card ul li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    color: var(--primary);
+    margin-right: 9px;
+}
+
+
+/* ==========================================
+   SERVICES PAGE - APPROACH
+========================================== */
+
+.service-approach {
+    background: var(--light);
+    padding: 80px 25px;
+}
+
+.approach-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.approach-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.approach-item i {
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.approach-item h3 {
+    margin-bottom: 10px;
+}
+
+.approach-item p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   PROJECTS PAGE - PROJECT LABELS
+========================================== */
+
+.project-image {
+    position: relative;
+}
+
+.project-label {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.project-info h3 {
+    margin-bottom: 10px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.project-tags span {
+    padding: 6px 10px;
+    background: var(--light);
+    color: var(--primary-dark);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   CTA DESCRIPTION
+========================================== */
+
+.cta-description {
+    color: rgba(255, 255, 255, 0.8);
+    margin: -10px 0 25px;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 800px) {
+
+    .values-grid,
+    .team-grid,
+    .approach-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .values-grid,
+    .team-grid,
+    .approach-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-section,
+    .service-approach {
+        padding: 60px 20px;
+    }
+
+    .value-card,
+    .team-card,
+    .approach-item {
+        padding: 25px;
+    }
+}
