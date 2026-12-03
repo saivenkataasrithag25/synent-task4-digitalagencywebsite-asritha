@@ -564,3 +564,36 @@ footer {
         width: 40%;
     }
 }
+
+/* ==========================================
+   Navigation Accessibility Improvements
+========================================== */
+
+.menu-toggle {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+    color: var(--primary);
+    transform: scale(1.08);
+}
+
+.menu-toggle:focus-visible,
+.nav-links a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.nav-links a {
+    transition: color 0.3s ease;
+}
+
+@media (max-width: 800px) {
+    .nav-links {
+        box-shadow: 0 12px 25px rgba(23, 23, 43, 0.08);
+    }
+
+    .nav-links a {
+        padding: 5px 10px;
+    }
+}

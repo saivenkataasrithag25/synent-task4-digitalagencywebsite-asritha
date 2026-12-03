@@ -1,34 +1,94 @@
 
-// Mobile navigation
+// ==========================================
+// Mobile Navigation
+// ==========================================
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 if (menuToggle && navLinks) {
+
+    // Open and close navigation menu
     menuToggle.addEventListener("click", function () {
-        navLinks.classList.toggle("show");
+
+        const isMenuOpen = navLinks.classList.toggle("show");
+
+        menuToggle.setAttribute("aria-expanded", isMenuOpen);
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+        );
 
         const icon = menuToggle.querySelector("i");
 
-        if (navLinks.classList.contains("show")) {
-            icon.classList.replace("fa-bars", "fa-xmark");
-        } else {
-            icon.classList.replace("fa-xmark", "fa-bars");
+        if (icon) {
+            icon.classList.toggle("fa-bars", !isMenuOpen);
+            icon.classList.toggle("fa-xmark", isMenuOpen);
         }
     });
+
+    // Close menu after clicking a navigation link
+    const navigationLinks = navLinks.querySelectorAll("a");
+
+    navigationLinks.forEach(link => {
+        link.addEventListener("click", function () {
+            closeNavigationMenu();
+        });
+    });
+
+    // Close menu using Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeNavigationMenu();
+        }
+    });
+
+    // Close menu when switching to desktop screen size
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 800) {
+            closeNavigationMenu();
+        }
+    });
+
+    function closeNavigationMenu() {
+        navLinks.classList.remove("show");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+        const icon = menuToggle.querySelector("i");
+
+        if (icon) {
+            icon.classList.remove("fa-xmark");
+            icon.classList.add("fa-bars");
+        }
+    }
 }
 
-// Automatically update footer year
+// ==========================================
+// Automatically Update Footer Year
+// ==========================================
+
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
-// Contact form validation
+// ==========================================
+// Contact Form Validation
+// ==========================================
+
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
+
     contactForm.addEventListener("submit", function (event) {
+
         event.preventDefault();
 
         const name = document.getElementById("name").value.trim();
