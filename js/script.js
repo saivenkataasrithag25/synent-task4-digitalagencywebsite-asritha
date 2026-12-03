@@ -1,6 +1,73 @@
 
 // ==========================================
-// Mobile Navigation
+// DARK / LIGHT THEME
+// ==========================================
+
+const themeToggle = document.getElementById("themeToggle");
+const body = document.body;
+
+function applyTheme(theme) {
+
+    if (theme === "dark") {
+        body.classList.add("dark-theme");
+    } else {
+        body.classList.remove("dark-theme");
+    }
+
+    if (themeToggle) {
+
+        const icon = themeToggle.querySelector("i");
+        const text = themeToggle.querySelector("span");
+
+        if (theme === "dark") {
+
+            icon.className = "fas fa-sun";
+            text.textContent = "Light Mode";
+
+            themeToggle.setAttribute(
+                "aria-label",
+                "Switch to light theme"
+            );
+
+        } else {
+
+            icon.className = "fas fa-moon";
+            text.textContent = "Dark Mode";
+
+            themeToggle.setAttribute(
+                "aria-label",
+                "Switch to dark theme"
+            );
+        }
+    }
+}
+
+
+// Load saved theme
+const savedTheme = localStorage.getItem("novaTheme") || "light";
+
+applyTheme(savedTheme);
+
+
+// Theme toggle button
+if (themeToggle) {
+
+    themeToggle.addEventListener("click", function () {
+
+        const isDark = body.classList.contains("dark-theme");
+
+        const newTheme = isDark ? "light" : "dark";
+
+        applyTheme(newTheme);
+
+        localStorage.setItem("novaTheme", newTheme);
+
+    });
+}
+
+
+// ==========================================
+// MOBILE NAVIGATION
 // ==========================================
 
 const menuToggle = document.getElementById("menuToggle");
@@ -28,29 +95,35 @@ if (menuToggle && navLinks) {
     });
 
 
-    // Close menu after clicking a link
+    // Close menu after clicking a navigation link
     const navigationLinks = navLinks.querySelectorAll("a");
 
     navigationLinks.forEach(link => {
+
         link.addEventListener("click", function () {
             closeNavigationMenu();
         });
+
     });
 
 
-    // Close menu using Escape key
+    // Close menu using Escape
     document.addEventListener("keydown", function (event) {
+
         if (event.key === "Escape") {
             closeNavigationMenu();
         }
+
     });
 
 
     // Close menu when switching to desktop
     window.addEventListener("resize", function () {
+
         if (window.innerWidth > 800) {
             closeNavigationMenu();
         }
+
     });
 
 
@@ -76,7 +149,7 @@ if (menuToggle && navLinks) {
 
 
 // ==========================================
-// Footer Year
+// FOOTER YEAR
 // ==========================================
 
 const yearElement = document.getElementById("year");
@@ -87,7 +160,7 @@ if (yearElement) {
 
 
 // ==========================================
-// Contact Form Validation
+// CONTACT FORM VALIDATION
 // ==========================================
 
 const contactForm = document.getElementById("contactForm");
@@ -102,7 +175,6 @@ if (contactForm) {
     const formMessage = document.getElementById("formMessage");
 
 
-    // Display field error
     function showFieldError(input, errorId, errorText) {
 
         const errorElement = document.getElementById(errorId);
@@ -114,7 +186,6 @@ if (contactForm) {
     }
 
 
-    // Clear field error
     function clearFieldError(input, errorId) {
 
         const errorElement = document.getElementById(errorId);
@@ -132,6 +203,7 @@ if (contactForm) {
         const name = nameInput.value.trim();
 
         if (name.length < 2) {
+
             showFieldError(
                 nameInput,
                 "nameError",
@@ -142,6 +214,7 @@ if (contactForm) {
         }
 
         if (!/^[\p{L}\p{M} .'-]+$/u.test(name)) {
+
             showFieldError(
                 nameInput,
                 "nameError",
@@ -227,27 +300,38 @@ if (contactForm) {
 
     // Clear errors while typing
     nameInput.addEventListener("input", function () {
+
         if (nameInput.value.trim().length >= 2) {
             clearFieldError(nameInput, "nameError");
         }
+
     });
 
+
     emailInput.addEventListener("input", function () {
+
         if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
             clearFieldError(emailInput, "emailError");
         }
+
     });
 
+
     subjectInput.addEventListener("input", function () {
+
         if (subjectInput.value.trim().length >= 3) {
             clearFieldError(subjectInput, "subjectError");
         }
+
     });
 
+
     messageInput.addEventListener("input", function () {
+
         if (messageInput.value.trim().length >= 10) {
             clearFieldError(messageInput, "messageError");
         }
+
     });
 
 
@@ -288,7 +372,6 @@ if (contactForm) {
         }
 
 
-        // Frontend validation success
         formMessage.textContent =
             "Your details have been validated successfully! A backend is required to send your message.";
 

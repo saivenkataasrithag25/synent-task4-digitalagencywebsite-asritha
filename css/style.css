@@ -1180,3 +1180,461 @@ footer {
         padding: 22px;
     }
 }
+
+
+/* =========================================
+   COMMIT 5 - RESPONSIVE DESIGN IMPROVEMENTS
+========================================= */
+
+/* Tablet screens */
+@media (max-width: 992px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .hero-content {
+        gap: 30px;
+    }
+
+    .why-grid,
+    .process-grid,
+    .team-grid,
+    .services-grid,
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-section {
+        gap: 30px;
+    }
+
+    .contact-form {
+        padding: 30px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+
+    .container {
+        width: 92%;
+    }
+
+    /* Navigation */
+    .navbar {
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 22px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    /* Hero section */
+    .hero {
+        padding: 55px 0;
+        text-align: center;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 7vw, 2.8rem);
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    /* Page headings */
+    .page-hero {
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    /* Section spacing */
+    section {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    /* Content layouts */
+    .about-content,
+    .contact-section,
+    .service-details,
+    .approach-section {
+        grid-template-columns: 1fr;
+    }
+
+    .why-grid,
+    .process-grid,
+    .team-grid,
+    .services-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Cards */
+    .why-card,
+    .process-card,
+    .service-card,
+    .project-card,
+    .team-card {
+        width: 100%;
+    }
+
+    /* Contact form */
+    .contact-form {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero p {
+        font-size: 0.95rem;
+    }
+
+    .page-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .contact-form {
+        padding: 20px 15px;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+
+    .why-card,
+    .process-card,
+    .service-card,
+    .project-card,
+    .team-card {
+        padding: 22px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+
+/* Fix Contact Us button text visibility */
+.nav-links a[href="contact.html"],
+.nav-links a[href="contact.html"]:hover,
+.nav-links a[href="contact.html"]:focus {
+    color: #ffffff !important;
+}
+
+
+/* ==========================================
+   NOVA - DARK MODE THEME
+========================================== */
+
+body.dark-theme {
+    --primary: #a394ff;
+    --primary-dark: #8975f5;
+    --dark: #f3f2ff;
+    --text: #b8b7ca;
+    --light: #202033;
+    --white: #171725;
+    --border: #343449;
+
+    background: var(--white);
+    color: var(--dark);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* General page backgrounds */
+
+body.dark-theme header {
+    background: #171725;
+    border-color: var(--border);
+}
+
+body.dark-theme .hero,
+body.dark-theme .page-hero,
+body.dark-theme .why-section,
+body.dark-theme .team-section,
+body.dark-theme .stats-section,
+body.dark-theme .service-approach {
+    background: var(--light);
+}
+
+
+/* Navigation */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--light);
+    color: var(--dark);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.theme-toggle i {
+    font-size: 15px;
+}
+
+body.dark-theme .nav-links a {
+    color: var(--text);
+}
+
+body.dark-theme .nav-links a:hover,
+body.dark-theme .nav-links a.active {
+    color: var(--primary);
+}
+
+body.dark-theme .nav-links .nav-button,
+body.dark-theme .nav-links .nav-button:hover {
+    background: var(--primary);
+    color: #171725 !important;
+}
+
+body.dark-theme .menu-toggle {
+    color: var(--dark);
+}
+
+body.dark-theme .theme-toggle {
+    background: #25253a;
+    color: #f3f2ff;
+    border-color: #44445b;
+}
+
+
+/* Main cards */
+
+body.dark-theme .service-card,
+body.dark-theme .why-card,
+body.dark-theme .process-card,
+body.dark-theme .value-card,
+body.dark-theme .team-card,
+body.dark-theme .approach-item,
+body.dark-theme .project-card,
+body.dark-theme .contact-form {
+    background: #202033;
+    border-color: var(--border);
+    color: var(--dark);
+}
+
+
+/* Card headings and paragraphs */
+
+body.dark-theme .service-card h3,
+body.dark-theme .why-card h3,
+body.dark-theme .process-card h3,
+body.dark-theme .value-card h3,
+body.dark-theme .team-card h3,
+body.dark-theme .approach-item h3,
+body.dark-theme .project-info h3,
+body.dark-theme .contact-info h2,
+body.dark-theme .section-heading h2,
+body.dark-theme .about-content h2 {
+    color: var(--dark);
+}
+
+
+/* Icon backgrounds */
+
+body.dark-theme .service-card i,
+body.dark-theme .why-icon,
+body.dark-theme .team-icon,
+body.dark-theme .contact-detail i,
+body.dark-theme .about-box i {
+    background: #302b4c;
+    color: var(--primary);
+}
+
+
+/* About section */
+
+body.dark-theme .about-box {
+    background: #202033;
+}
+
+body.dark-theme .about-box p {
+    color: var(--text);
+}
+
+
+/* Project tags */
+
+body.dark-theme .project-tags span {
+    background: #302b4c;
+    color: #c7bdff;
+}
+
+body.dark-theme .project-label {
+    background: #25253a;
+    color: #f3f2ff;
+}
+
+
+/* Contact section */
+
+body.dark-theme .contact-form {
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-theme .form-group label {
+    color: var(--dark);
+}
+
+body.dark-theme .contact-form input,
+body.dark-theme .contact-form textarea {
+    background: #171725;
+    color: #f3f2ff;
+    border-color: #44445b;
+}
+
+body.dark-theme .contact-form input::placeholder,
+body.dark-theme .contact-form textarea::placeholder {
+    color: #9292a8;
+}
+
+body.dark-theme .contact-form input:focus,
+body.dark-theme .contact-form textarea:focus {
+    border-color: var(--primary);
+}
+
+
+/* Secondary button */
+
+body.dark-theme .secondary-btn {
+    background: #25253a;
+    color: #f3f2ff;
+    border-color: #44445b;
+}
+
+body.dark-theme .secondary-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+
+/* Hero visual cards */
+
+body.dark-theme .visual-card,
+body.dark-theme .floating-icon {
+    background: #25253a;
+    color: var(--primary);
+}
+
+
+/* CTA section */
+
+body.dark-theme .cta-section {
+    background: #10101c;
+    color: #f3f2ff;
+}
+
+body.dark-theme .cta-section h2 {
+    color: #f3f2ff;
+}
+
+
+/* Footer */
+
+body.dark-theme footer {
+    background: #171725;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+
+/* Mobile navigation */
+
+@media (max-width: 800px) {
+
+    body.dark-theme .nav-links {
+        background: #202033;
+        border-color: var(--border);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    body.dark-theme .nav-links a {
+        color: #d5d3e8;
+    }
+
+    body.dark-theme .nav-links .nav-button {
+        color: #171725 !important;
+    }
+
+    .theme-control {
+        width: 100%;
+    }
+
+    .theme-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+}
